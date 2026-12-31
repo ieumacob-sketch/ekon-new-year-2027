@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little New Year Surprise 🎉</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:system-ui,sans-serif;color:#351044;background:linear-gradient(135deg,#ffb7d5,#c9a7ff 55%,#8fe8e5)}
+.card{width:min(100%,560px);background:#fffdf8ed;border:4px solid white;border-radius:28px;padding:30px;box-shadow:0 18px 50px #54236b35;text-align:center}
+.sticker{font-size:2.3rem;letter-spacing:7px}h1{font-size:clamp(2rem,8vw,3rem);line-height:1.05;color:#8b238b}h2{font-size:1.3rem}p{line-height:1.6}
+button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:13px 17px;font-weight:800}.primary{background:#ff4fa3;color:white;box-shadow:0 5px 0 #b52c75}
+.choices{display:grid;gap:11px;margin-top:18px}.choice{background:white;border:2px solid #ead8f5;color:#351044;text-align:left;box-shadow:0 3px 0 #ead8f5}.choice:hover{border-color:#ff4fa3;background:#fff5fb}
+.note{font-size:.88rem;color:#72577e}.hidden{display:none!important}.progress{height:9px;background:#f0e1f5;border-radius:99px;overflow:hidden;margin:18px 0}.bar{height:100%;background:linear-gradient(90deg,#ff4fa3,#ffb52e);transition:width .3s}
+.feedback{font-weight:800;min-height:28px;margin-top:14px}.signature{font-weight:900;font-size:1.25rem;color:#8b238b;margin-top:22px}
+.confetti{position:fixed;top:-20px;font-size:22px;animation:fall 3.8s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+</style></head><body><main class="card">
+<section id="welcome"><div class="sticker">🥳 🎈 🤡</div><h1>WAIT! WAIT! WAIT!</h1><h2>Before you enter 2027...</h2><p>I have a very important and totally scientific test for you. 😂</p><p><b>Let's see how well you know Ekon!</b></p><button class="primary" onclick="startQuiz()">I'm ready. I think. 😭</button><p class="note">Warning: Wrong answers may hurt your imaginary friendship score.</p></section>
+<section id="quiz" class="hidden"><div class="sticker">🧠 🤔 💀</div><p class="note" id="counter">QUESTION 1 OF 3</p><div class="progress"><div class="bar" id="bar"></div></div><h2 id="question"></h2><div class="choices" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div><p class="note">Choose wisely. Ekon is watching. 👀</p></section>
+<section id="finish" class="hidden"><div class="sticker">🎆 🥳 🎉</div><h1>HAPPY NEW YEAR 2027!</h1><h2>YOU PASSED THE EKON TEST! 😂🏆</h2><p>May your 2027 be full of happiness, good health, success, unexpected blessings, and people who make you laugh.</p><p>May your problems be small, your wallet be thick, and your food deliveries arrive early. 🤣</p><p>Thanks for being part of my life. Here's to more memories, more laughter, and fewer embarrassing moments (but no promises).</p><div class="signature">From, Ekon ❤️</div><p class="note">Now go enjoy the New Year. You earned it! 🎊</p><button class="primary" onclick="location.reload()">Replay the quiz 🔁</button></section>
+</main><script>
+const quiz=[
+{q:"Be honest, how do you feel whenever you're with me?",opts:["A. Happy, because I'm a blessing. 😇","B. Annoyed, but somehow you still enjoy my company. 😂","C. Tired, because I'm a walking headache. 🤣","D. All of the above. HAHAHA!"],answer:0,wrong:"Ouch. That's one point off your imaginary friendship score. Try again! 😭",right:"Correct! Obviously. I'm a blessing. 😇"},
+{q:"What is my biggest talent?",opts:["A. Sleeping like there's no tomorrow.","B. Spending money like I'm rich.","C. Singing 🎤"],answer:2,wrong:"Wrong! Do you even know me? One more try! 😂",right:"Correct! Give me the microphone! 🎤"},
+{q:"If you give me ₱1 million, what would I do first?",opts:["A. Save it.","B. Buy everything I want.","C. Disappear and start a new life. 😂"],answer:2,wrong:"Wrong answer! The imaginary ₱1 million is getting away. 😭",right:"Correct! New identity, who dis? 🏃💨"}];
+let current=0,locked=false;
+function show(id){["welcome","quiz","finish"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function startQuiz(){current=0;show("quiz");render()}
+function render(){locked=false;let q=quiz[current];document.getElementById("counter").textContent=`QUESTION ${current+1} OF 3`;document.getElementById("bar").style.width=`${current/3*100}%`;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";let area=document.getElementById("choices");area.innerHTML="";q.opts.forEach((opt,i)=>{let b=document.createElement("button");b.className="choice";b.textContent=opt;b.onclick=()=>choose(i);area.appendChild(b)})}
+function choose(i){if(locked)return;let q=quiz[current],f=document.getElementById("feedback");if(i!==q.answer){f.textContent=q.wrong;return}locked=true;f.textContent=q.right;document.querySelectorAll(".choice").forEach(b=>b.disabled=true);setTimeout(()=>{current++;if(current<quiz.length)render();else{document.getElementById("bar").style.width="100%";show("finish");celebrate()}},1050)}
+function celebrate(){let bits=["🎉","✨","🎊","⭐","🥳","💖"];for(let i=0;i<48;i++){let e=document.createElement("span");e.className="confetti";e.textContent=bits[Math.floor(Math.random()*bits.length)];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),5500)}}
+</script></body></html>
